@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidéos</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#0f0f0f,#f1f1f1);--mut:light-dark(#606060,#aaaaaa);--line:light-dark(#d3d3d3,#303030);--field:light-dark(#ffffff,#121212);--btn:light-dark(#f2f2f2,#222222);--acc:#e62117}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Roboto,Arial,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:16px;padding:10px max(3vw,12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:19px;letter-spacing:-.5px;white-space:nowrap;cursor:pointer}
+.logo i{display:inline-grid;place-items:center;width:30px;height:21px;border-radius:6px;background:var(--acc)}
+.logo i:after{content:"";border-left:9px solid #fff;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;margin-left:2px}
+form{flex:1;display:flex;max-width:640px;margin:0 auto}
+form input{flex:1;font-size:16px;padding:9px 16px;border:1px solid var(--line);border-right:0;border-radius:40px 0 0 40px;background:var(--field);color:var(--ink);outline:none}
+form input:focus{border-color:#1c62b9}
+form button{width:64px;border:1px solid var(--line);border-radius:0 40px 40px 0;background:var(--btn);color:var(--ink);cursor:pointer;font-size:18px}
+.back{color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;padding:6px 10px;border-radius:20px;border:1px solid var(--line)}
+.back:hover{background:var(--btn)}
+.gear{border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;width:40px;height:40px;border-radius:50%}
+.gear:hover{background:var(--btn)}
+main{max-width:1100px;margin:0 auto;padding:16px max(3vw,12px) 60px}
+.res{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;margin-bottom:16px;text-decoration:none;color:inherit}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--btn)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th b{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:500;padding:1px 5px;border-radius:4px}
+.res h3{margin:0 0 4px;font-size:18px;font-weight:400;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:var(--mut);font-size:12.5px}
+.ch{color:var(--mut);font-size:12.5px;margin:10px 0 8px}
+.ds{color:var(--mut);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.res:hover h3{text-decoration:underline}
+.msg{color:var(--mut);text-align:center;padding:40px 10px}
+.more{display:block;margin:10px auto;padding:10px 22px;border-radius:40px;border:1px solid var(--line);background:var(--btn);color:var(--ink);font-size:15px;cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);max-width:520px;width:calc(100% - 24px);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 8px;font-size:20px}
+dialog p{color:var(--mut);font-size:14px;margin:6px 0}
+dialog input{width:100%;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);margin:8px 0}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+dialog .row button{padding:9px 16px;border-radius:20px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer}
+dialog .row .ok{background:#1c62b9;color:#fff;border-color:#1c62b9}
+@media(max-width:640px){.logo span{display:none}.res{grid-template-columns:1fr;gap:8px}.res h3{font-size:16px}.ds{display:none}header{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../" title="Retour aux jeux">&larr; Jeux</a>
+  <div class="logo" id="home"><i></i><span>Yout-ube</span></div>
+  <form id="f"><input id="q" type="search" placeholder="Rechercher" autocomplete="off" aria-label="Rechercher"><button aria-label="Rechercher">&#128269;</button></form>
+  <button class="gear" id="cfg" title="Réglages (clé API)" aria-label="Réglages">&#9881;</button>
+</header>
+<main id="m"><div class="msg">Tapez une recherche. Un clic sur une vidéo l'ouvre sur www.yout-ube.com.<br><br>Astuce : collez un lien YouTube dans la barre pour l'ouvrir directement en version yout-ube.</div></main>
+<dialog id="dlg">
+  <h2>Clé API YouTube</h2>
+  <p>Avec une clé YouTube Data API (gratuite), les résultats viennent directement de YouTube et sont fiables. Sans clé, l'app essaie des serveurs publics gratuits (Invidious), qui sont souvent lents ou hors ligne.</p>
+  <p>La clé reste uniquement dans ce navigateur.</p>
+  <input id="key" placeholder="Collez votre clé ici (AIza...)" autocomplete="off">
+  <div class="row"><button id="cancel" type="button">Fermer</button><button class="ok" id="save" type="button">Enregistrer</button></div>
+</dialog>
+<script>
+{
+const $=id=>document.getElementById(id);
+const m=$('m'),q=$('q');
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const INV=['https://inv.nadeko.net','https://yewtu.be','https://invidious.nerdvpn.de','https://invidious.f5.si','https://iv.melmac.space','https://invidious.privacyredirect.com'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const watch=id=>'https://www.yout-ube.com/watch?v='+encodeURIComponent(id);
+const views=n=>{n=+n;if(!n&&n!==0)return'';if(n>=1e9)return(n/1e9).toFixed(1).replace('.0','').replace('.',',')+' Md de vues';if(n>=1e6)return(n/1e6).toFixed(1).replace('.0','').replace('.',',')+' M de vues';if(n>=1e3)return Math.floor(n/1e3)+' k vues';return n+' vues'};
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(!isFinite(s))return'';const u=[[31536e3,'an','ans'],[2592e3,'mois','mois'],[604800,'semaine','semaines'],[86400,'jour','jours'],[3600,'heure','heures'],[60,'minute','minutes']];for(const[x,a,b]of u){const n=Math.floor(s/x);if(n>=1)return'il y a '+n+' '+(n>1?b:a)}return'à l\'instant'};
+const dur=iso=>{const r=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'');if(!r)return'';return fmt((+r[1]||0)*3600+(+r[2]||0)*60+(+r[3]||0))};
+const fmt=t=>{if(!t)return'';const h=Math.floor(t/3600),mi=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(mi).padStart(2,'0'):mi)+':'+String(s).padStart(2,'0')};
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
+let state={q:'',token:null,page:1,items:[]};
+
+async function viaApi(query,token,key){
+  const u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=20&regionCode=FR&relevanceLanguage=fr&q='+encodeURIComponent(query)+(token?'&pageToken='+token:'')+'&key='+key;
+  const r=await fetch(u);const j=await r.json();
+  if(j.error)throw new Error(j.error.message||'Erreur API');
+  const ids=j.items.map(i=>i.id.videoId).join(',');
+  let det={};
+  if(ids){const r2=await fetch('https://www.googleapis.com/youtube/v3/videos?part=contentDetails,statistics&id='+ids+'&key='+key);const j2=await r2.json();(j2.items||[]).forEach(v=>det[v.id]=v)}
+  return{next:j.nextPageToken||null,items:j.items.map(i=>({id:i.id.videoId,title:dec(i.snippet.title),channel:dec(i.snippet.channelTitle),thumb:(i.snippet.thumbnails.high||i.snippet.thumbnails.medium||{}).url,desc:dec(i.snippet.description),when:ago(i.snippet.publishedAt),views:views(det[i.id.videoId]?.statistics?.viewCount),len:dur(det[i.id.videoId]?.contentDetails?.duration)}))};
+}
+async function viaInv(query,page){
+  let last;
+  const order=[store.get('inv'),...INV].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  for(const base of order){
+    try{
+      const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),7000);
+      const r=await fetch(base+'/api/v1/search?type=video&page='+page+'&q='+encodeURIComponent(query),{signal:ctl.signal});clearTimeout(t);
+      if(!r.ok)throw new Error(r.status);
+      const j=await r.json();if(!Array.isArray(j))throw new Error('format');
+      store.set('inv',base);
+      return{next:j.length?page+1:null,items:j.filter(v=>v.type==='video').map(v=>({id:v.videoId,title:v.title,channel:v.author,thumb:'https://i.ytimg.com/vi/'+v.videoId+'/hqdefault.jpg',desc:v.description,when:v.publishedText||'',views:views(v.viewCount),len:v.liveNow?'EN DIRECT':fmt(v.lengthSeconds)}))};
+    }catch(e){last=e}
+  }
+  throw new Error('Aucun serveur public n\'a répondu.');
+}
+function card(v){return`<a class="res" href="${esc(watch(v.id))}" target="_blank" rel="noopener"><div class="th">${v.thumb?`<img loading="lazy" src="${esc(v.thumb)}" alt="">`:''}${v.len?`<b>${esc(v.len)}</b>`:''}</div><div><h3>${esc(v.title)}</h3><div class="meta">${esc([v.views,v.when].filter(Boolean).join(' • '))}</div><div class="ch">${esc(v.channel)}</div><div class="ds">${esc(v.desc)}</div></div></a>`}
+function render(more){
+  m.innerHTML=state.items.length?state.items.map(card).join('')+(state.token?'<button class="more" id="more">Plus de résultats</button>':''):'<div class="msg">Aucun résultat.</div>';
+  const b=$('more');if(b)b.onclick=load;
+}
+async function load(){
+  const key=store.get('ytkey');const b=$('more');if(b){b.disabled=true;b.textContent='Chargement…'}
+  try{
+    const res=key?await viaApi(state.q,state.token,key):await viaInv(state.q,state.token||1);
+    state.items=state.items.concat(res.items);state.token=res.next;render();
+  }catch(e){
+    if(!state.items.length)m.innerHTML=`<div class="msg">Impossible de charger les résultats : ${esc(e.message)}<br><br>${key?'Vérifiez votre clé API dans les réglages (⚙).':'Ajoutez une clé API YouTube dans les réglages (⚙) pour des résultats fiables.'}</div>`;
+    else if(b){b.disabled=false;b.textContent='Réessayer'}
+  }
+}
+function search(query){
+  query=query.trim();if(!query)return;
+  const id=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(query);
+  if(id){const u=watch(id[1]);m.innerHTML=`<div class="msg">Lien converti : <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>`;window.open(u,'_blank');return}
+  state={q:query,token:null,page:1,items:[]};m.innerHTML='<div class="msg">Recherche…</div>';
+  document.title=query+' - Vidéos';load();
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();search(q.value)});
+$('home').onclick=()=>{q.value='';q.focus()};
+const dlg=$('dlg');
+$('cfg').onclick=()=>{$('key').value=store.get('ytkey');dlg.showModal()};
+$('cancel').onclick=()=>dlg.close();
+$('save').onclick=()=>{store.set('ytkey',$('key').value.trim());dlg.close();if(state.q)search(state.q)};
+q.focus();
+}
+</script>
+</body>
+</html>
